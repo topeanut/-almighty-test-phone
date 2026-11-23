@@ -2,6 +2,8 @@
 
 사내망에서 테스트폰 대여 현황을 공유하는 Next.js 앱. 데이터는 서버 맥의 SQLite 파일에 저장된다.
 
+운영을 넘겨받았다면 [인수인계 문서](docs/HANDOVER.md)부터 읽는다.
+
 ## 접속
 
 - iPad/폰/PC (같은 사내 Wi-Fi): `http://ljhs-MacBook-Pro.local:3100`
