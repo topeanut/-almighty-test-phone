@@ -60,5 +60,8 @@ jobs:
         if: steps.changed.outputs.run == 'true'
         run: |
           npm install --global vercel@latest
+          # Drop git metadata: with .git present the CLI sends the commit author, and a
+          # team blocks authors without access (TEAM_ACCESS_REQUIRED). Runner is throwaway.
+          rm -rf .git
           url=$(vercel deploy --yes --archive=tgz ${{ env.PROD == 'true' && '--prod' || '' }} --token="$VERCEL_TOKEN")
           echo "### ${{ matrix.project.name }}: $url" >> "$GITHUB_STEP_SUMMARY"
